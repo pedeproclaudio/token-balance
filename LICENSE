@@ -1,0 +1,49 @@
+Token Balance License - personal use only
+
+Copyright (c) 2026 Token Balance (github.com/pedeproclaudio). All rights reserved.
+
+This license covers everything made for this project: the 3D files (STL and
+3MF), the firmware (source code and ready-made files), the Windows scripts, the
+artwork and animations, the pictures and the guides. In this text, "the
+Project" means all of that.
+
+YOU MAY, free of charge and only for your own private, non-commercial use:
+
+  - download the Project from this repository or from its official MakerWorld
+    page
+  - print the parts and build the puck for yourself
+  - build the firmware, and install and use the firmware and the scripts on
+    your own devices
+  - read the source code
+
+YOU MAY NOT, without written permission from the author:
+
+  - sell the Project or anything made with it, including printed parts, kits,
+    built pucks and devices with the firmware installed
+  - share, upload, mirror or give away the Project, in digital or physical
+    form, changed or unchanged
+  - modify or remix the Project, or publish other works based on it. Changing
+    the settings is fine. For the firmware, see also THIRD-PARTY PARTS below
+  - use the Project in a business, a paid service or a commercial product
+
+To share it, share the link to the official page.
+
+WANT TO DO MORE? Ask first. Open an issue in this repository or leave a comment
+on the MakerWorld page. Permission counts only when the author gives it in
+writing.
+
+THIRD-PARTY PARTS. Libraries, fonts and other third-party parts are not covered
+by this license. They keep their own licenses, listed in THIRD_PARTY.md. Nothing
+here takes away a right that those licenses give you. For example, the firmware
+files contain libraries under the GNU LGPL 2.1, so you may modify the firmware
+for your own use and reverse engineer it to debug those changes.
+
+3D FILES ON MAKERWORLD. Exception: files that you download from MakerWorld
+follow the license shown on their MakerWorld page.
+
+GITHUB. GitHub's Terms of Service let its users view and fork public
+repositories on GitHub. This license gives no permission beyond that.
+
+NO WARRANTY. The Project is provided "as is", without warranty of any kind,
+express or implied. To the extent the law allows, the author is not liable for
+any claim, damage or other liability that comes from the Project or its use.
