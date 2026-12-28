@@ -2,6 +2,8 @@
 
 A small round puck that shows how much of your Claude plan you have used, with a pixel-art companion that reacts to what Claude Code is doing. You can also answer Claude's permission requests by touch.
 
+**On MakerWorld:** [Claude Code Desk Buddy (ESP32)](https://makerworld.com/en/models/3951636-claude-code-desk-buddy-esp32). Like it, post your print and ask for the next companion there.
+
 ![A white cat behind the puck, and the puck in a hand while Claude Code is running a command](docs/images/cover.jpg)
 
 - **Usage at a glance:** 5-hour session, weekly limit and time until the session resets
@@ -98,7 +100,7 @@ Once the puck is on your Wi-Fi, updates need no cable: open `http://<puck addres
 
 ## 2. Print and assemble
 
-Print in **PETG** with a 0.4 mm nozzle. Your slicer does not need to add supports.
+Print in **PETG** with a 0.4 mm nozzle. Your slicer does not need to add supports. All the parts on one plate, ready to print: [MakerWorld](https://makerworld.com/en/models/3951636-claude-code-desk-buddy-esp32).
 
 | Ready for the Bambu Lab X1C | What is in it |
 |---|---|
@@ -154,7 +156,7 @@ The message "error occurred adding prototypes: line too long" is harmless.
 
 **Personal use only.** You can print, build and use Token Balance for yourself. Selling, sharing the files or printed parts, and making remixes are not allowed. This covers the 3D files, the firmware, the scripts and the artwork. Full text: [LICENSE](LICENSE).
 
-Want to do more with it? Open an issue and ask.
+Want to do more with it? Open an issue or leave a comment on [MakerWorld](https://makerworld.com/en/models/3951636-claude-code-desk-buddy-esp32).
 
 Libraries and fonts keep their own licenses, see [THIRD_PARTY.md](THIRD_PARTY.md).
 
