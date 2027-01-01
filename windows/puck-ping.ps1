@@ -14,6 +14,21 @@ function Log([string]$m) {
   $old = @(); if (Test-Path $logPath) { $old = @(Get-Content $logPath -Tail 199) }
   ($old + $line) | Set-Content -Path $logPath -Encoding ASCII
 }
+# One Windows notification when Claude Code needs a sign-in. It stays quiet until the numbers come back.
+$warnPath = Join-Path $dir 'signin.warned'
+function Show-Warning([string]$title, [string]$text) {
+  if ((Get-Content $warnPath -TotalCount 1) -eq $title) { return }
+  try {
+    Set-Content -Path $warnPath -Value $title -Encoding ASCII -ErrorAction Stop   # first the mark: without it, no notification
+    [void][Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime]
+    [void][Windows.Data.Xml.Dom.XmlDocument, Windows.Data.Xml.Dom, ContentType = WindowsRuntime]
+    $x = New-Object Windows.Data.Xml.Dom.XmlDocument
+    $x.LoadXml('<toast scenario="reminder"><visual><binding template="ToastGeneric"><text>' + $title + '</text><text>' + $text +
+      '</text></binding></visual><actions><action content="OK" arguments="dismiss" activationType="system"/></actions></toast>')
+    $appId = '{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\WindowsPowerShell\v1.0\powershell.exe'
+    [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($appId).Show((New-Object Windows.UI.Notifications.ToastNotification $x))
+  } catch { Remove-Item $warnPath -Force; Log 'error: could not show the Windows notification' }
+}
 
 # 1) only while the Claude desktop app is running
 $app = Get-Process -Name 'claude' | Where-Object { $_.Path -match '\\WindowsApps\\Claude_|\\AnthropicClaude\\' } | Select-Object -First 1
@@ -56,7 +71,12 @@ if (-not ($args -contains '-force')) {
 # 3) tiny request through Claude Code (no tools, no user hooks/MCP, nothing saved to history)
 $claude = (Get-Command claude -ErrorAction SilentlyContinue).Source
 if (-not $claude) { $claude = Join-Path $env:USERPROFILE '.local\bin\claude.exe' }
-if (-not (Test-Path $claude)) { Log 'error: claude CLI not found'; exit 0 }
+if (-not (Test-Path $claude)) { Start-Sleep -Seconds 20 }   # it may be in the middle of an update
+if (-not (Test-Path $claude)) {
+  Log 'error: claude CLI not found'
+  Show-Warning 'Token Balance: no usage numbers' 'Claude Code for the terminal is not installed. Install it, then run: claude auth login'
+  exit 0
+}
 $work = Join-Path $env:TEMP 'puck-ping'
 New-Item -ItemType Directory -Force -Path $work | Out-Null
 Push-Location $work
@@ -71,7 +91,15 @@ foreach ($line in @($out)) {
   if ($uw.five_hour) { $f = [double]$uw.five_hour.utilization * 100; $fr = $uw.five_hour.resetsAt }
   if ($uw.seven_day) { $w = [double]$uw.seven_day.utilization * 100; $wr = $uw.seven_day.resetsAt }
 }
-if ($null -eq $f -and $null -eq $w) { Log 'error: no usage in the reply'; exit 0 }
+if ($null -eq $f -and $null -eq $w) {
+  # a failed sign-in is confirmed with "claude auth status", so being offline for a moment does not warn
+  if ((@($out) -join ' ') -match 'authentication_failed|auth login' -and (@(& $claude auth status) -join ' ') -match '"loggedIn"\s*:\s*false') {
+    Log 'error: Claude Code is signed out, run: claude auth login'
+    Show-Warning 'Token Balance: sign in to Claude Code' 'The numbers on the puck stopped. Open a terminal and run: claude auth login'
+  } else { Log 'error: no usage in the reply' }
+  exit 0
+}
+if (Test-Path $warnPath) { Remove-Item $warnPath -Force }
 
 # 4) send to the puck (same format as the status line)
 function Fmt($v) { if ($null -eq $v) { return '' } return ([double]$v).ToString('0.##', $inv) }

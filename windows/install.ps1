@@ -100,6 +100,20 @@ try {
   Write-Host "[note] Could not create the scheduled task: $($_.Exception.Message)" -ForegroundColor Yellow
 }
 
+# the usage numbers need Claude Code for the terminal, signed in (the Claude app has its own sign-in, which does not count)
+$claudeExe = (Get-Command claude -ErrorAction SilentlyContinue).Source
+if (-not $claudeExe) { $claudeExe = Join-Path $env:USERPROFILE '.local\bin\claude.exe' }
+if (-not (Test-Path $claudeExe)) {
+  Write-Host "[to do] Claude Code for the terminal is not installed. Without it the puck has no usage numbers." -ForegroundColor Yellow
+  Write-Host "        Install it from https://code.claude.com/docs/en/setup, then run: claude auth login" -ForegroundColor Yellow
+} else {
+  $auth = ''
+  try { $auth = @(& $claudeExe auth status) -join ' ' } catch { }
+  if ($auth -match '"loggedIn"\s*:\s*true') { Write-Host "[ok] Claude Code is signed in" }
+  elseif ($auth -match '"loggedIn"\s*:\s*false') { Write-Host "[to do] Claude Code is not signed in. Open a terminal and run: claude auth login" -ForegroundColor Yellow }
+  else { Write-Host "[note] Could not check the sign-in. If the puck shows no numbers, run: claude auth login" -ForegroundColor Yellow }
+}
+
 # connection test with the puck
 Write-Host "Looking for the puck at $puckHost..."
 try {

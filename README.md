@@ -124,9 +124,15 @@ Take care with the LiPo battery: use a cell with a protection circuit, never pin
 
 ## 4. Connect it to Claude Code
 
-1. Download this repository (**Code > Download ZIP**) and unzip it.
-2. Run `windows\install.bat`.
-3. Restart Claude Code. The numbers show up after Claude's first reply.
+1. Install [Claude Code for the terminal](https://code.claude.com/docs/en/setup), even if you only use the Claude desktop app. The puck gets its numbers from it.
+2. Open a new terminal, run `claude auth login` and sign in to your Claude account. You do this once. The sign-in of the desktop app is separate and does not count. If Windows does not find `claude`, follow the PATH note that its installer showed.
+3. Download this repository (**Code > Download ZIP**) and unzip it.
+4. Run `windows\install.bat`.
+5. Restart Claude Code. The numbers show up after Claude's first reply.
+
+**The companion moves, but the numbers are missing or old?** Claude Code is probably signed out. This can happen after the PC was off for a few days. Run `claude auth login` again: with the Claude desktop app open, the numbers come back at the next **Usage refresh**. While that app is open and the puck is on, Windows also shows one notification when the sign-in is lost.
+
+**PC off?** The puck keeps the last numbers and updates when the PC is back and the Claude desktop app is open, or when you use Claude Code in a terminal. Use on your phone or on the web counts too, because the limits belong to your account.
 
 If the installer cannot find the puck, open `%USERPROFILE%\.claude\puck\config.txt`, set `host=` to the puck's address and run `install.bat` again.
 
@@ -134,7 +140,7 @@ If the installer cannot find the puck, open `%USERPROFILE%\.claude\puck\config.t
 
 **What the task does:** once a minute, and only while the Claude desktop app is open, it asks the puck how old its numbers are. When they are older than the **Usage refresh** time you chose on the puck (5 minutes unless you change it), or when the 5-hour session is over, it asks Claude Code for a one-word reply and sends the new numbers to the puck. Each of these replies uses a tiny bit of your plan, so a longer time uses less. If the puck is off or away, nothing is asked.
 
-**Updating from an older version?** Run `install.bat` again too. The old task does not know the **Usage refresh** setting.
+**Updating from an older version?** Run `install.bat` again too. The old task does not know the **Usage refresh** setting and does not warn you when Claude Code is signed out.
 
 ## Privacy and security
 
